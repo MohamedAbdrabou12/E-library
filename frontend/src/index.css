@@ -1,0 +1,121 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #012e4a;
+  --color-secondary: #fb923c; /* orange-400 */
+  --color-accent: #f1f5f9; /* slate-100 */
+  --color-hover: #036280;
+  --color-layout: #4f536c;
+
+  --color-success: #059669; /* green-600 */
+  --color-error: #f87171; /* red-400 */
+
+  --animate-up-and-down: up-and-down 3s linear infinite;
+  --animate-left-and-right: left-and-right 3s linear infinite;
+  --animate-on-the-way: on-the-way 3s linear infinite;
+
+  @keyframes up-and-down {
+    0% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-20px);
+    }
+    100% {
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes left-and-right {
+    0% {
+      transform: translateX(0);
+    }
+    50% {
+      transform: translateX(20px);
+    }
+    100% {
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes on-the-way {
+    0% {
+      color: #fb923c;
+    }
+    50% {
+      color: #34d399;
+    }
+    100% {
+      color: #fb923c;
+    }
+  }
+}
+
+.btn-sky {
+  @apply inline-flex cursor-pointer items-center gap-2 rounded-lg border border-sky-800 p-2 text-sm text-sky-800 shadow hover:bg-slate-50 md:px-4 md:py-2 md:text-base;
+}
+
+.btn-filter {
+  @apply cursor-pointer rounded-lg border-2 px-3 py-1.5 text-xs whitespace-nowrap shadow-sm transition-all duration-200;
+}
+
+.btn-filter-active {
+  @apply border-sky-200 bg-slate-50 font-medium text-sky-800;
+}
+
+.btn-filter-inactive {
+  @apply border-gray-200 bg-white text-gray-700 hover:border-sky-100 hover:bg-slate-50;
+}
+
+/* Keyframe animations for page elements */
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in-right {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Apply the keyframe animations to specific classes */
+.animate-fade-in-up {
+  animation: fade-in-up 0.8s ease-out forwards;
+}
+
+.moon-dance-regular {
+  font-family: "Moon Dance", cursive;
+  font-weight: 400;
+  font-style: normal;
+}
+
+/* Optional: Font-face definitions if you are using custom downloaded fonts */
+
+@font-face {
+  font-family: "YourCreativeFont1";
+  src: url("/fonts/YourCreativeFont1.woff2") format("woff2");
+  font-weight: normal;
+  font-style: normal;
+}
+@font-face {
+  font-family: "YourCreativeFont2";
+  src: url("/fonts/YourCreativeFont2.woff2") format("woff2");
+  font-weight: normal;
+  font-style: normal;
+}
+
+*::-webkit-scrollbar {
+  display: none;
+}
